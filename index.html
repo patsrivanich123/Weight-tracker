@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Weight Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>⚖️ Weight Tracker</h1>
+    <div class="profile-switch" role="tablist" aria-label="Profile">
+      <button class="profile-btn is-active" data-profile="me" role="tab">Me</button>
+      <button class="profile-btn" data-profile="her" role="tab">Her</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="card stats" aria-label="Summary">
+      <div class="stat">
+        <span class="stat-label">Latest</span>
+        <span class="stat-value" id="stat-latest">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Change</span>
+        <span class="stat-value" id="stat-change">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Entries</span>
+        <span class="stat-value" id="stat-count">0</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Trend</h2>
+      <div class="chart-wrap">
+        <canvas id="chart" aria-label="Weight over time chart" role="img"></canvas>
+        <p class="empty-chart" id="empty-chart">No data yet — add your first weigh-in below.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title" id="form-title">Add a weigh-in</h2>
+      <form id="entry-form" autocomplete="off">
+        <input type="hidden" id="entry-id" />
+
+        <label class="field">
+          <span>Weight (kg)</span>
+          <input type="number" id="weight" inputmode="decimal" step="0.1" min="1" max="500"
+                 placeholder="e.g. 72.5" required />
+        </label>
+
+        <label class="field">
+          <span>Date</span>
+          <input type="date" id="date" required />
+        </label>
+
+        <fieldset class="field time-of-day">
+          <legend>Time of day</legend>
+          <div class="segmented">
+            <label><input type="radio" name="timeOfDay" value="morning" checked /><span>🌅 Morning</span></label>
+            <label><input type="radio" name="timeOfDay" value="afternoon" /><span>☀️ Afternoon</span></label>
+            <label><input type="radio" name="timeOfDay" value="evening" /><span>🌙 Evening</span></label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Save</button>
+          <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">History</h2>
+      <ul class="entry-list" id="entry-list"></ul>
+      <p class="empty-list" id="empty-list">No entries yet.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Data is stored privately on this device. <a href="#" id="export-link">Export</a> · <a href="#" id="import-link">Import</a></p>
+    <input type="file" id="import-file" accept="application/json" hidden />
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

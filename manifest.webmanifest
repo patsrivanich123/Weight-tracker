@@ -1,0 +1,14 @@
+{
+  "name": "Weight Tracker",
+  "short_name": "Weight",
+  "description": "Track weight over time for two people, privately on each device.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
